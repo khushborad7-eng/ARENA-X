@@ -1,0 +1,151 @@
+/* ==========================================================================
+   ARENA X — Responsive Breakpoints (Desktop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .section-pad {
+    padding: 88px 0;
+  }
+
+  .stadium-3d-card {
+    max-height: 520px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .arena-navbar .navbar-collapse {
+    margin-top: 14px;
+    padding: 18px;
+    border-radius: 16px;
+    background: rgba(3, 8, 20, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    backdrop-filter: blur(18px);
+  }
+
+  .nav-cta-wrap {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-nav-cta,
+  .btn-nav-signin {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .scroll-experience-section {
+    height: 380vh;
+  }
+
+  .seating-legend {
+    justify-content: flex-start;
+  }
+
+  .hotspot-float-card {
+    position: static;
+    max-width: 100%;
+    margin-top: 16px;
+    transform: none !important;
+  }
+
+  .stadium-3d-card {
+    aspect-ratio: auto;
+    max-height: none;
+    overflow: visible;
+    border: none;
+    box-shadow: none;
+  }
+
+  .stadium-3d-media,
+  .stadium-hotspots {
+    border-radius: 18px;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    position: relative;
+  }
+
+  .stadium-hotspots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-pad {
+    padding: 68px 0;
+  }
+
+  .hero-content-container {
+    padding-top: 104px;
+    padding-bottom: 92px;
+  }
+
+  .hero-telemetry {
+    gap: 14px;
+    padding: 14px 16px;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .telemetry-divider {
+    display: none;
+  }
+
+  .scroll-experience-section {
+    height: 310vh;
+  }
+
+  .scroll-hud-top {
+    padding-top: 78px;
+  }
+
+  .scroll-beat-card {
+    padding: 18px 20px;
+  }
+
+  .lighting-preset-grid,
+  .booking-option-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lighting-controls,
+  .lighting-readout,
+  .booking-panel,
+  .summary-panel,
+  .seating-map-panel,
+  .seat-detail-card,
+  .auth-card {
+    padding: 20px;
+  }
+
+  .hotspot-tag {
+    display: none;
+  }
+
+  .mouse-light {
+    display: none;
+  }
+
+  .spotlight-beam {
+    width: 48vw;
+    opacity: 0.55;
+  }
+
+  .footer-nav-list {
+    justify-content: flex-start;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+  }
+}

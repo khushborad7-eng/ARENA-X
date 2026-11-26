@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ARENA X — The Future of Live Sports. An immersive 3D futuristic basketball stadium experience and interactive event ticketing showcase." />
+  <meta name="theme-color" content="#02050d" />
+  <title>ARENA X — The Future of Live Sports</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/arena-x-mark.svg" />
+
+  <!-- Futuristic Display & Sans Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 Grid & Components -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+
+  <!-- Pre-compiled Static Tailwind CSS Utilities (Zero runtime CDN warning) -->
+  <link rel="stylesheet" href="css/tailwind.css" />
+
+  <!-- ARENA X Custom Architecture Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/lighting.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="arena-body is-loading">
+
+  <!-- Global Mouse-Following Electric Blue Halo -->
+  <div id="mouse-light" class="mouse-light" aria-hidden="true"></div>
+
+  <!-- Global Top Scroll Progress Line -->
+  <div class="top-progress-track" aria-hidden="true">
+    <div id="top-progress-bar" class="top-progress-bar"></div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 01 — CINEMATIC LOADING INTRO
+       ========================================================= -->
+  <div id="preloader" class="preloader" role="status" aria-label="Loading Arena X Experience">
+    <div class="preloader-sweep" aria-hidden="true"></div>
+    <div class="preloader-grid" aria-hidden="true"></div>
+
+    <div class="preloader-core">
+      <div class="preloader-dot-wrap" aria-hidden="true">
+        <span class="preloader-dot"></span>
+        <span class="preloader-ring"></span>
+      </div>
+
+      <div class="preloader-brand">
+        <img src="assets/icons/arena-x-mark.svg" alt="" class="preloader-mark" width="44" height="44" />
+        <span class="preloader-wordmark">ARENA <span>X</span></span>
+      </div>
+
+      <p class="preloader-subtitle">INITIALIZING STADIUM OPTICS</p>
+
+      <div class="preloader-bar-wrap" aria-hidden="true">
+        <div id="preloader-bar" class="preloader-bar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span id="preloader-percent" class="preloader-percent">00%</span>
+        <button id="preloader-skip" type="button" class="preloader-skip">ENTER NOW</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       NAVIGATION BAR
+       ========================================================= -->
+  <header id="main-header" class="arena-header">
+    <nav class="navbar navbar-expand-lg arena-navbar" aria-label="Primary Navigation">
+      <div class="container-xl">
+        <a class="navbar-brand arena-brand" href="#hero">
+          <img src="assets/icons/arena-x-mark.svg" alt="ARENA X" width="32" height="32" class="brand-svg" />
+          <span class="brand-text">ARENA <span>X</span></span>
+        </a>
+
+        <button class="navbar-toggler arena-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#arenaNavMenu" aria-controls="arenaNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="toggler-line"></span>
+          <span class="toggler-line"></span>
+          <span class="toggler-line"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="arenaNavMenu">
+          <ul class="navbar-nav mx-auto arena-nav-links">
+            <li class="nav-item"><a class="nav-link active" href="#hero" data-section="hero">HOME</a></li>
+            <li class="nav-item"><a class="nav-link" href="#experience" data-section="experience">EXPERIENCE</a></li>
+            <li class="nav-item"><a class="nav-link" href="#stadium" data-section="stadium">STADIUM</a></li>
+            <li class="nav-item"><a class="nav-link" href="#events" data-section="events">EVENTS</a></li>
+            <li class="nav-item"><a class="nav-link" href="#booking" data-section="booking">TICKETS</a></li>
+          </ul>
+          <div class="nav-cta-wrap d-flex align-items-center gap-2 flex-wrap">
+            <a id="nav-signin-btn" href="signin.html" class="btn-arena-glass btn-nav-signin">
+              <span>SIGN IN</span>
+            </a>
+            <div id="nav-member-pill" class="nav-member-pill" hidden>
+              <a href="signin.html" class="member-pill-link">
+                <span class="status-dot"></span>
+                <span id="nav-member-name">MEMBER</span>
+              </a>
+              <button type="button" id="nav-signout-btn" class="member-signout-btn" title="Sign out of demo session" aria-label="Sign out">×</button>
+            </div>
+            <a href="#booking" class="btn-arena-glow btn-nav-cta magnetic-btn">
+              <span class="btn-glow-edge" aria-hidden="true"></span>
+              <span>BOOK TICKETS</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- =========================================================
+         SECTION 02 — HERO EXPERIENCE
+         ========================================================= -->
+    <section id="hero" class="hero-section" aria-label="Arena X Hero">
+      <!-- Cinematic Stadium Backdrop Layer (Animated Image + 3D Depth Fallback for Video) -->
+      <div class="hero-media-stage" aria-hidden="true">
+        <div id="hero-parallax-layer" class="hero-backdrop-wrap">
+          <img src="assets/images/hero-stadium.jpg" alt="ARENA X futuristic basketball stadium illuminated in electric blue" class="hero-backdrop-img" />
+        </div>
+        <div class="hero-vignette"></div>
+        <div class="hero-blue-pulse"></div>
+
+        <!-- Sweeping Spotlights & Volumetric Fog -->
+        <div class="spotlight-beam spotlight-left"></div>
+        <div class="spotlight-beam spotlight-center"></div>
+        <div class="spotlight-beam spotlight-right"></div>
+        <div class="fog-layer fog-layer-1"></div>
+        <div class="fog-layer fog-layer-2"></div>
+
+        <!-- Floating Atmospheric Particles Canvas -->
+        <canvas id="hero-particles" class="particles-canvas"></canvas>
+      </div>
+
+      <!-- Hero Foreground Content -->
+      <div class="container-xl hero-content-container">
+        <div class="row align-items-center min-vh-100">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <div class="hero-eyebrow reveal-stagger" style="--stagger: 0;">
+              <span class="eyebrow-dot"></span>
+              <span>ARENA X // NEXT-GEN SPORTS COLOSSEUM</span>
+            </div>
+
+            <h1 class="hero-headline">
+              <span class="headline-line reveal-stagger" style="--stagger: 1;">THE FUTURE OF</span>
+              <span class="headline-line headline-accent reveal-stagger" style="--stagger: 2;">LIVE SPORTS.</span>
+            </h1>
+
+            <p class="hero-subheadline reveal-stagger" style="--stagger: 3;">
+              ENTER A NEW DIMENSION OF SPORTS ENTERTAINMENT.
+            </p>
+
+            <div class="hero-actions reveal-stagger" style="--stagger: 4;">
+              <a href="#experience" class="btn-arena-primary magnetic-btn">
+                <span>EXPLORE ARENA</span>
+                <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <a href="#events" class="btn-arena-glass magnetic-btn">
+                <span>DISCOVER EVENTS</span>
+              </a>
+            </div>
+
+            <div class="hero-telemetry reveal-stagger" style="--stagger: 5;">
+              <div class="telemetry-item">
+                <span class="telemetry-label">CAPACITY</span>
+                <span class="telemetry-value">18,500</span>
+              </div>
+              <div class="telemetry-divider"></div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">LED RIG</span>
+                <span class="telemetry-value">360° KINETIC</span>
+              </div>
+              <div class="telemetry-divider"></div>
+              <div class="telemetry-item">
+                <span class="telemetry-label">OPTIC ENGINE</span>
+                <span class="telemetry-value">4K VOLUMETRIC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cinematic Scroll Indicator -->
+      <a href="#experience" class="scroll-indicator" aria-label="Scroll to enter stadium experience">
+        <span class="scroll-indicator-text">SCROLL TO ENTER</span>
+        <span class="scroll-indicator-rail">
+          <span class="scroll-indicator-pulse"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         SECTION 03 — IMMERSIVE SCROLL EXPERIENCE (90-FRAME SEQUENCE)
+         ========================================================= -->
+    <section id="experience" class="scroll-experience-section" aria-label="Immersive Scroll Stadium Journey">
+      <div class="scroll-sticky-stage">
+        <!-- 90-Frame Canvas Sequence Stage -->
+        <canvas id="scroll-sequence-canvas" class="scroll-sequence-canvas" width="1280" height="720"></canvas>
+        <img id="scroll-fallback-img" src="assets/frames/frame_001.jpg" alt="Stadium sequence frame" class="scroll-fallback-img" />
+
+        <!-- Dynamic Atmospheric Lighting Overlay Controlled by Scroll -->
+        <div id="scroll-lighting-wash" class="scroll-lighting-wash" aria-hidden="true"></div>
+        <div class="scroll-vignette" aria-hidden="true"></div>
+
+        <!-- HUD Header Overlay -->
+        <div class="scroll-hud-top">
+          <div class="container-xl d-flex justify-content-between align-items-center">
+            <div class="hud-badge">
+              <span class="hud-dot"></span>
+              <span>CINEMATIC CAMERA SEQUENCE</span>
+            </div>
+            <div class="hud-counter">
+              <span id="scroll-scene-index">01</span>
+              <span class="hud-slash">/</span>
+              <span>08</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Synchronized Narrative Beats -->
+        <div class="container-xl scroll-beats-container">
+          <div id="scroll-beat-display" class="scroll-beat-card">
+            <span id="scroll-beat-tag" class="beat-tag">SCENE 01 // EXTERIOR APPROACH</span>
+            <h2 id="scroll-beat-title" class="beat-title">APPROACHING THE MONOLITH.</h2>
+            <p id="scroll-beat-desc" class="beat-desc">
+              Sculpted dark titanium and sweeping electric-blue LED ribs emerge through the night mist.
+            </p>
+          </div>
+
+          <!-- Final Scene Dramatic Glowing Headline (Visible at 88%-100% scroll) -->
+          <div id="scroll-finale-overlay" class="scroll-finale-overlay" aria-hidden="true">
+            <span class="finale-eyebrow">STAGE COMPLETE // CENTER COURT</span>
+            <h2 class="finale-headline">BUILT FOR LEGENDS.<br /><span>ENGINEERED IN LIGHT.</span></h2>
+            <a href="#seating" class="btn-arena-primary magnetic-btn mt-4">
+              <span>CHOOSE YOUR SEAT</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Scroll Progress Rail & Interactive Chapter Dots -->
+        <div class="scroll-rail-panel">
+          <div class="container-xl d-flex align-items-center gap-4">
+            <div class="scroll-progress-track">
+              <div id="scroll-sequence-progress" class="scroll-progress-fill"></div>
+            </div>
+            <div class="scroll-chapter-dots" role="tablist" aria-label="Sequence chapters">
+              <button type="button" class="chapter-dot active" data-progress="0.04" title="01 Approach"></button>
+              <button type="button" class="chapter-dot" data-progress="0.18" title="02 Scale"></button>
+              <button type="button" class="chapter-dot" data-progress="0.32" title="03 Interior"></button>
+              <button type="button" class="chapter-dot" data-progress="0.46" title="04 Seating"></button>
+              <button type="button" class="chapter-dot" data-progress="0.60" title="05 Court"></button>
+              <button type="button" class="chapter-dot" data-progress="0.74" title="06 Ignition"></button>
+              <button type="button" class="chapter-dot" data-progress="0.86" title="07 Aerial"></button>
+              <button type="button" class="chapter-dot" data-progress="0.96" title="08 Finale"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 04 — DRAMATIC LIGHTING SHOW
+         ========================================================= -->
+    <section id="lighting-show" class="lighting-section section-pad" data-lighting-mode="surge" aria-label="Stadium Lighting Architecture">
+      <div class="lighting-stage-bg" aria-hidden="true">
+        <img src="assets/images/stadium-closeup.jpg" alt="Close-up illuminated hardwood court with LED sidelines" class="lighting-bg-img" loading="lazy" />
+        <div class="lighting-dark-mask"></div>
+        <div class="ceiling-beams">
+          <div class="ceiling-beam beam-1"></div>
+          <div class="ceiling-beam beam-2"></div>
+          <div class="ceiling-beam beam-3"></div>
+          <div class="ceiling-beam beam-4"></div>
+        </div>
+        <div class="lighting-radial-core"></div>
+        <div class="lighting-lens-flare"></div>
+        <div class="lighting-led-floor"></div>
+        <div class="fog-layer fog-layer-3"></div>
+        <canvas id="lighting-dust-canvas" class="particles-canvas"></canvas>
+      </div>
+
+      <div class="container-xl position-relative z-3">
+        <div class="row align-items-end gy-5">
+          <div class="col-12 col-lg-6 reveal-on-scroll">
+            <span class="section-kicker">04 // ATMOSPHERIC LIGHTING RIG</span>
+            <h2 class="section-title">PRECISION LIGHT.<br /><span>DRAMATIC ATMOSPHERE.</span></h2>
+            <p class="section-lead">
+              144 synchronized overhead ceiling spotlights, embedded hardwood LED sidelines, and volumetric mist arrays transform every possession into cinema.
+            </p>
+
+            <!-- Interactive Lighting Scene Switcher -->
+            <div class="lighting-controls glass-panel mt-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="control-label">SELECT LIGHTING SCENE</span>
+                <button id="lighting-auto-btn" type="button" class="btn-chip active" aria-pressed="true">
+                  AUTO CYCLE: ON
+                </button>
+              </div>
+
+              <div class="lighting-preset-grid">
+                <button type="button" class="lighting-preset-btn" data-mode="blackout">
+                  <span class="preset-code">01</span>
+                  <span class="preset-name">PRE-GAME BLACKOUT</span>
+                </button>
+                <button type="button" class="lighting-preset-btn active" data-mode="surge">
+                  <span class="preset-code">02</span>
+                  <span class="preset-name">TIP-OFF SURGE</span>
+                </button>
+                <button type="button" class="lighting-preset-btn" data-mode="pulse">
+                  <span class="preset-code">03</span>
+                  <span class="preset-name">HALFTIME PULSE</span>
+                </button>
+                <button type="button" class="lighting-preset-btn" data-mode="finale">
+                  <span class="preset-code">04</span>
+                  <span class="preset-name">CHAMPIONSHIP FINALE</span>
+                </button>
+              </div>
+
+              <div class="intensity-control mt-4">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <label for="beam-intensity" class="control-label mb-0">BEAM INTENSITY</label>
+                  <span id="beam-intensity-val" class="control-value">85%</span>
+                </div>
+                <input id="beam-intensity" type="range" min="30" max="100" value="85" class="arena-range" />
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6 reveal-on-scroll">
+            <div class="lighting-readout glass-panel">
+              <div class="readout-header">
+                <span class="status-pill"><span class="status-dot"></span> LIVE TELEMETRY</span>
+                <span id="lighting-scene-label" class="readout-mode">TIP-OFF SURGE</span>
+              </div>
+              <p id="lighting-scene-desc" class="readout-copy">
+                Dual overhead volumetric shafts converge on center court while electric cyan floor strips reflect across polished maple.
+              </p>
+              <div class="row g-3 mt-2">
+                <div class="col-4">
+                  <div class="mini-metric">
+                    <span class="mini-label">COLOR TEMP</span>
+                    <span id="metric-kelvin" class="mini-val">6800K</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="mini-metric">
+                    <span class="mini-label">OUTPUT</span>
+                    <span id="metric-lux" class="mini-val">4,200 LX</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="mini-metric">
+                    <span class="mini-label">FOG DENSITY</span>
+                    <span id="metric-fog" class="mini-val">42%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 05 — 3D STADIUM SHOWCASE
+         ========================================================= -->
+    <section id="stadium" class="stadium-showcase-section section-pad" aria-label="3D Stadium Showcase">
+      <div class="container-xl">
+        <div class="row align-items-end mb-5 gy-4">
+          <div class="col-12 col-lg-7 reveal-on-scroll">
+            <span class="section-kicker">05 // ARCHITECTURAL 3D SHOWCASE</span>
+            <h2 class="section-title">EVERY ANGLE.<br /><span>UNRIVALED PRESENCE.</span></h2>
+          </div>
+          <div class="col-12 col-lg-5 reveal-on-scroll">
+            <div class="angle-tabs" role="tablist" aria-label="Stadium viewing angles">
+              <button type="button" class="angle-tab active" data-angle="bowl" role="tab" aria-selected="true">MAIN BOWL</button>
+              <button type="button" class="angle-tab" data-angle="upper" role="tab" aria-selected="false">UPPER DECK</button>
+              <button type="button" class="angle-tab" data-angle="court" role="tab" aria-selected="false">COURTSIDE</button>
+              <button type="button" class="angle-tab" data-angle="aerial" role="tab" aria-selected="false">AERIAL</button>
+              <button type="button" class="angle-tab" data-angle="entrance" role="tab" aria-selected="false">ENTRANCE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Perspective Interactive Stage -->
+        <div class="stadium-3d-wrapper reveal-on-scroll">
+          <div id="stadium-3d-card" class="stadium-3d-card">
+            <div class="stadium-3d-media">
+              <img id="stadium-angle-img" src="assets/images/hero-stadium.jpg" alt="ARENA X Main Bowl Perspective" class="stadium-angle-img" />
+              <div class="stadium-3d-glare" aria-hidden="true"></div>
+              <div class="stadium-3d-vignette" aria-hidden="true"></div>
+            </div>
+
+            <!-- Interactive 3D Hotspots -->
+            <div id="stadium-hotspots" class="stadium-hotspots">
+              <button type="button" class="hotspot-marker active" data-hotspot="halo" style="top: 24%; left: 52%;" aria-label="Kinetic LED Halo hotspot">
+                <span class="hotspot-pulse"></span>
+                <span class="hotspot-core"></span>
+                <span class="hotspot-tag">LED HALO</span>
+              </button>
+              <button type="button" class="hotspot-marker" data-hotspot="court" style="top: 66%; left: 48%;" aria-label="Optical Hardwood Court hotspot">
+                <span class="hotspot-pulse"></span>
+                <span class="hotspot-core"></span>
+                <span class="hotspot-tag">OPTICAL COURT</span>
+              </button>
+              <button type="button" class="hotspot-marker" data-hotspot="suites" style="top: 44%; left: 22%;" aria-label="Obsidian VIP Suites hotspot">
+                <span class="hotspot-pulse"></span>
+                <span class="hotspot-core"></span>
+                <span class="hotspot-tag">VIP SUITES</span>
+              </button>
+              <button type="button" class="hotspot-marker" data-hotspot="canopy" style="top: 20%; left: 76%;" aria-label="Acoustic Truss Canopy hotspot">
+                <span class="hotspot-pulse"></span>
+                <span class="hotspot-core"></span>
+                <span class="hotspot-tag">ACOUSTIC CANOPY</span>
+              </button>
+            </div>
+
+            <!-- Floating Glassmorphism Info Panel -->
+            <div id="hotspot-info-card" class="hotspot-float-card glass-panel">
+              <span id="hotspot-badge" class="hotspot-float-badge">ARCHITECTURAL SPEC</span>
+              <h3 id="hotspot-title" class="hotspot-float-title">360° KINETIC LED HALO</h3>
+              <p id="hotspot-desc" class="hotspot-float-desc">
+                Suspended ribbon arrays wrap the entire arena perimeter with 12-bit electric-blue illumination synchronized to real-time gameplay.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Stadium Statistics -->
+        <div class="row g-4 mt-4" id="stadium-stats-grid">
+          <div class="col-6 col-lg-3 reveal-on-scroll">
+            <div class="stat-glass-card glass-panel">
+              <span class="stat-label">CAPACITY</span>
+              <div class="stat-number" data-target="18500" data-format="comma">0</div>
+              <span class="stat-sub">ALL-BOWL SPECTATORS</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 reveal-on-scroll">
+            <div class="stat-glass-card glass-panel">
+              <span class="stat-label">VIP SEATS</span>
+              <div class="stat-number" data-target="1200" data-format="comma">0</div>
+              <span class="stat-sub">COURTSIDE &amp; SKYBOX</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 reveal-on-scroll">
+            <div class="stat-glass-card glass-panel">
+              <span class="stat-label">PREMIUM EXPERIENCE</span>
+              <div class="stat-number" data-target="360" data-suffix="°">0°</div>
+              <span class="stat-sub">UNOBSTRUCTED SIGHTLINES</span>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 reveal-on-scroll">
+            <div class="stat-glass-card glass-panel">
+              <span class="stat-label">LIVE EVENTS</span>
+              <div class="stat-number" data-target="150" data-suffix="+">0+</div>
+              <span class="stat-sub">ANNUAL CHAMPIONSHIPS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 06 — STADIUM SEATING EXPERIENCE
+         ========================================================= -->
+    <section id="seating" class="seating-section section-pad" aria-label="Interactive Stadium Seating Map">
+      <div class="container-xl">
+        <div class="row align-items-end mb-5 gy-3">
+          <div class="col-12 col-lg-7 reveal-on-scroll">
+            <span class="section-kicker">06 // INTERACTIVE BOWL TOPOLOGY</span>
+            <h2 class="section-title">CHOOSE YOUR<br /><span>VANTAGE POINT.</span></h2>
+          </div>
+          <div class="col-12 col-lg-5 reveal-on-scroll">
+            <div class="seating-legend">
+              <span class="legend-item"><i class="legend-swatch swatch-courtside"></i>Courtside ($680)</span>
+              <span class="legend-item"><i class="legend-swatch swatch-vip"></i>VIP Suite ($490)</span>
+              <span class="legend-item"><i class="legend-swatch swatch-premium"></i>Premium ($265)</span>
+              <span class="legend-item"><i class="legend-swatch swatch-standard"></i>Standard ($115)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <!-- Interactive SVG Stadium Seating Map -->
+          <div class="col-12 col-lg-8 reveal-on-scroll">
+            <div class="seating-map-panel glass-panel">
+              <div class="seating-filter-bar mb-3">
+                <span class="filter-label">FILTER TIER:</span>
+                <div class="filter-pills">
+                  <button type="button" class="filter-pill active" data-tier="all">ALL</button>
+                  <button type="button" class="filter-pill" data-tier="courtside">COURTSIDE</button>
+                  <button type="button" class="filter-pill" data-tier="vip">VIP SUITE</button>
+                  <button type="button" class="filter-pill" data-tier="premium">PREMIUM</button>
+                  <button type="button" class="filter-pill" data-tier="standard">STANDARD</button>
+                </div>
+              </div>
+
+              <div class="svg-arena-wrap">
+                <svg id="arena-seating-svg" viewBox="0 0 900 560" class="arena-seating-svg" role="img" aria-label="Interactive Arena X Seating Map">
+                  <defs>
+                    <radialGradient id="courtGlow" cx="50%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+                      <stop offset="100%" stop-color="#02050d" stop-opacity="0" />
+                    </radialGradient>
+                    <linearGradient id="courtWood" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#17253d" />
+                      <stop offset="50%" stop-color="#1e3a5f" />
+                      <stop offset="100%" stop-color="#101c30" />
+                    </linearGradient>
+                    <filter id="seatSelectGlow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur stdDeviation="5" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Outer Arena Bowl Silhouette -->
+                  <rect x="20" y="20" width="860" height="520" rx="220" fill="#040b18" stroke="rgba(56,189,248,0.22)" stroke-width="2" />
+                  <ellipse cx="450" cy="280" rx="390" ry="230" fill="url(#courtGlow)" />
+
+                  <!-- STANDARD UPPER TIER (Outer Ring) -->
+                  <g class="seat-section tier-standard" data-id="STD-201" data-name="Section 201 — North Upper Bowl" data-tier="standard" data-price="115" data-available="142" data-view="assets/images/arena-interior.jpg" tabindex="0" role="button" aria-label="Section 201 North Upper Bowl, 115 dollars">
+                    <path d="M 210 58 Q 450 22 690 58 L 650 105 Q 450 78 250 105 Z" />
+                    <text x="450" y="75">201</text>
+                  </g>
+                  <g class="seat-section tier-standard" data-id="STD-204" data-name="Section 204 — South Upper Bowl" data-tier="standard" data-price="115" data-available="118" data-view="assets/images/crowd-experience.jpg" tabindex="0" role="button" aria-label="Section 204 South Upper Bowl, 115 dollars">
+                    <path d="M 210 502 Q 450 538 690 502 L 650 455 Q 450 482 250 455 Z" />
+                    <text x="450" y="495">204</text>
+                  </g>
+                  <g class="seat-section tier-standard" data-id="STD-207" data-name="Section 207 — West Upper Endzone" data-tier="standard" data-price="115" data-available="94" data-view="assets/images/arena-interior.jpg" tabindex="0" role="button" aria-label="Section 207 West Upper Endzone, 115 dollars">
+                    <path d="M 188 68 Q 52 160 52 280 Q 52 400 188 492 L 228 444 Q 116 376 116 280 Q 116 184 228 116 Z" />
+                    <text x="112" y="285">207</text>
+                  </g>
+                  <g class="seat-section tier-standard" data-id="STD-210" data-name="Section 210 — East Upper Endzone" data-tier="standard" data-price="115" data-available="88" data-view="assets/images/crowd-experience.jpg" tabindex="0" role="button" aria-label="Section 210 East Upper Endzone, 115 dollars">
+                    <path d="M 712 68 Q 848 160 848 280 Q 848 400 712 492 L 672 444 Q 784 376 784 280 Q 784 184 672 116 Z" />
+                    <text x="788" y="285">210</text>
+                  </g>
+
+                  <!-- PREMIUM LOWER BOWL -->
+                  <g class="seat-section tier-premium" data-id="PRM-101" data-name="Section 101 — Center North Lower" data-tier="premium" data-price="265" data-available="36" data-view="assets/images/hero-stadium.jpg" tabindex="0" role="button" aria-label="Section 101 Center North Lower, 265 dollars">
+                    <path d="M 265 118 Q 450 94 635 118 L 605 162 Q 450 144 295 162 Z" />
+                    <text x="450" y="138">101</text>
+                  </g>
+                  <g class="seat-section tier-premium" data-id="PRM-104" data-name="Section 104 — Center South Lower" data-tier="premium" data-price="265" data-available="29" data-view="assets/images/hero-stadium.jpg" tabindex="0" role="button" aria-label="Section 104 Center South Lower, 265 dollars">
+                    <path d="M 265 442 Q 450 466 635 442 L 605 398 Q 450 416 295 398 Z" />
+                    <text x="450" y="432">104</text>
+                  </g>
+
+                  <!-- VIP SUITES (East & West Glass Lounges) -->
+                  <g class="seat-section tier-vip" data-id="VIP-WEST" data-name="VIP Obsidian Skybox — West" data-tier="vip" data-price="490" data-available="14" data-view="assets/images/premium-seating.jpg" tabindex="0" role="button" aria-label="VIP Obsidian Skybox West, 490 dollars">
+                    <path d="M 244 132 Q 132 192 132 280 Q 132 368 244 428 L 284 386 Q 198 340 198 280 Q 198 220 284 174 Z" />
+                    <text x="195" y="285">VIP W</text>
+                  </g>
+                  <g class="seat-section tier-vip" data-id="VIP-EAST" data-name="VIP Obsidian Skybox — East" data-tier="vip" data-price="490" data-available="12" data-view="assets/images/ticket-experience.jpg" tabindex="0" role="button" aria-label="VIP Obsidian Skybox East, 490 dollars">
+                    <path d="M 656 132 Q 768 192 768 280 Q 768 368 656 428 L 616 386 Q 702 340 702 280 Q 702 220 616 174 Z" />
+                    <text x="705" y="285">VIP E</text>
+                  </g>
+
+                  <!-- COURTSIDE SEATS (Floor Perimeter) -->
+                  <g class="seat-section tier-courtside active" data-id="CRT-NORTH" data-name="Courtside Row A — North Floor" data-tier="courtside" data-price="680" data-available="8" data-view="assets/images/stadium-closeup.jpg" tabindex="0" role="button" aria-label="Courtside Row A North Floor, 680 dollars">
+                    <rect x="302" y="174" width="296" height="28" rx="8" />
+                    <text x="450" y="192">COURTSIDE NORTH</text>
+                  </g>
+                  <g class="seat-section tier-courtside" data-id="CRT-SOUTH" data-name="Courtside Row A — South Floor" data-tier="courtside" data-price="680" data-available="6" data-view="assets/images/stadium-closeup.jpg" tabindex="0" role="button" aria-label="Courtside Row A South Floor, 680 dollars">
+                    <rect x="302" y="358" width="296" height="28" rx="8" />
+                    <text x="450" y="376">COURTSIDE SOUTH</text>
+                  </g>
+
+                  <!-- CENTER COURT & MAIN STAGE -->
+                  <g class="center-court-svg" aria-hidden="true">
+                    <rect x="302" y="210" width="296" height="140" rx="10" fill="url(#courtWood)" stroke="#38bdf8" stroke-width="2.5" />
+                    <line x1="450" y1="210" x2="450" y2="350" stroke="rgba(56,189,248,0.55)" stroke-width="1.5" />
+                    <circle cx="450" cy="280" r="28" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1.75" />
+                    <path d="M 302 232 H 348 A 48 48 0 0 1 348 328 H 302" fill="none" stroke="rgba(226,232,240,0.45)" stroke-width="1.25" />
+                    <path d="M 598 232 H 552 A 48 48 0 0 0 552 328 H 598" fill="none" stroke="rgba(226,232,240,0.45)" stroke-width="1.25" />
+                    <text x="450" y="284" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="Orbitron, sans-serif" letter-spacing="3">CENTER COURT</text>
+                    <!-- Main Stage Pod -->
+                    <rect x="248" y="246" width="42" height="68" rx="6" fill="rgba(14,165,233,0.16)" stroke="rgba(56,189,248,0.5)" stroke-width="1.2" />
+                    <text x="269" y="283" text-anchor="middle" fill="#7dd3fc" font-size="8" font-family="Orbitron, sans-serif" transform="rotate(-90 269 283)">STAGE</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selected Section Detail Card -->
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <div id="seat-detail-card" class="seat-detail-card glass-panel h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="seat-preview-wrap mb-3">
+                  <img id="seat-preview-img" src="assets/images/stadium-closeup.jpg" alt="Selected seat perspective" class="seat-preview-img" loading="lazy" />
+                  <span id="seat-tier-badge" class="seat-tier-badge">COURTSIDE</span>
+                </div>
+
+                <span class="detail-kicker">SELECTED SECTION</span>
+                <h3 id="seat-section-name" class="seat-section-title">Courtside Row A — North Floor</h3>
+                <p id="seat-section-code" class="seat-section-code">ID: CRT-NORTH // FRONT-ROW HARDWOOD</p>
+
+                <div class="seat-metrics-grid mt-3">
+                  <div class="seat-metric-box">
+                    <span class="metric-label">TICKET PRICE</span>
+                    <span id="seat-price-val" class="metric-price">$680</span>
+                  </div>
+                  <div class="seat-metric-box">
+                    <span class="metric-label">AVAILABLE SEATS</span>
+                    <span id="seat-avail-val" class="metric-avail">8 LEFT</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button id="seat-to-booking-btn" type="button" class="btn-arena-primary w-100 justify-content-center magnetic-btn">
+                  <span>RESERVE THIS SECTION</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <p class="demo-caption mt-2 mb-0 text-center">Interactive frontend seating demonstration</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 07 — UPCOMING EVENTS
+         ========================================================= -->
+    <section id="events" class="events-section section-pad" aria-label="Upcoming Arena X Events">
+      <div class="container-xl">
+        <div class="row align-items-end mb-5 gy-3">
+          <div class="col-12 col-lg-8 reveal-on-scroll">
+            <span class="section-kicker">07 // FEATURED CALENDAR</span>
+            <h2 class="section-title">UPCOMING<br /><span>SIGNATURE EVENTS.</span></h2>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end reveal-on-scroll">
+            <a href="#booking" class="btn-arena-glass">GO TO TICKET BOOKING</a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Event 1 -->
+          <div class="col-12 col-md-6 col-xl-3 reveal-on-scroll">
+            <article class="event-card tilt-card" data-event-id="championship">
+              <div class="event-poster-wrap">
+                <img src="assets/images/hero-stadium.jpg" alt="Championship Night at Arena X" class="event-poster-img" loading="lazy" />
+                <div class="event-poster-overlay"></div>
+                <span class="event-date-pill">DEC 14, 2026</span>
+              </div>
+              <div class="event-card-body">
+                <span class="event-venue">ARENA X // MAIN BOWL</span>
+                <h3 class="event-title">CHAMPIONSHIP NIGHT</h3>
+                <div class="event-footer">
+                  <div class="event-price-wrap">
+                    <span class="price-from">FROM</span>
+                    <span class="price-amt">$185</span>
+                  </div>
+                  <button type="button" class="btn-event-explore" data-event-id="championship">EXPLORE</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="col-12 col-md-6 col-xl-3 reveal-on-scroll">
+            <article class="event-card tilt-card" data-event-id="finals">
+              <div class="event-poster-wrap">
+                <img src="assets/images/stadium-closeup.jpg" alt="Basketball Finals at Arena X" class="event-poster-img" loading="lazy" />
+                <div class="event-poster-overlay"></div>
+                <span class="event-date-pill">JAN 22, 2027</span>
+              </div>
+              <div class="event-card-body">
+                <span class="event-venue">ARENA X // CENTER COURT</span>
+                <h3 class="event-title">BASKETBALL FINALS</h3>
+                <div class="event-footer">
+                  <div class="event-price-wrap">
+                    <span class="price-from">FROM</span>
+                    <span class="price-amt">$240</span>
+                  </div>
+                  <button type="button" class="btn-event-explore" data-event-id="finals">EXPLORE</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="col-12 col-md-6 col-xl-3 reveal-on-scroll">
+            <article class="event-card tilt-card" data-event-id="allstar">
+              <div class="event-poster-wrap">
+                <img src="assets/images/crowd-experience.jpg" alt="All Star Showdown at Arena X" class="event-poster-img" loading="lazy" />
+                <div class="event-poster-overlay"></div>
+                <span class="event-date-pill">FEB 18, 2027</span>
+              </div>
+              <div class="event-card-body">
+                <span class="event-venue">ARENA X // 360° DOME</span>
+                <h3 class="event-title">ALL STAR SHOWDOWN</h3>
+                <div class="event-footer">
+                  <div class="event-price-wrap">
+                    <span class="price-from">FROM</span>
+                    <span class="price-amt">$145</span>
+                  </div>
+                  <button type="button" class="btn-event-explore" data-event-id="allstar">EXPLORE</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Event 4 -->
+          <div class="col-12 col-md-6 col-xl-3 reveal-on-scroll">
+            <article class="event-card tilt-card" data-event-id="cup">
+              <div class="event-poster-wrap">
+                <img src="assets/images/stadium-aerial.jpg" alt="International Arena Cup at Arena X" class="event-poster-img" loading="lazy" />
+                <div class="event-poster-overlay"></div>
+                <span class="event-date-pill">MAR 09, 2027</span>
+              </div>
+              <div class="event-card-body">
+                <span class="event-venue">ARENA X // GLOBAL STAGE</span>
+                <h3 class="event-title">INTERNATIONAL ARENA CUP</h3>
+                <div class="event-footer">
+                  <div class="event-price-wrap">
+                    <span class="price-from">FROM</span>
+                    <span class="price-amt">$115</span>
+                  </div>
+                  <button type="button" class="btn-event-explore" data-event-id="cup">EXPLORE</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 08 — TICKET BOOKING EXPERIENCE
+         ========================================================= -->
+    <section id="booking" class="booking-section section-pad" aria-label="Interactive Ticket Booking Demonstration">
+      <div class="container-xl">
+        <div class="row align-items-end mb-5 gy-3">
+          <div class="col-12 col-lg-8 reveal-on-scroll">
+            <span class="section-kicker">08 // TICKET CONCIERGE</span>
+            <h2 class="section-title">RESERVE YOUR<br /><span>EXPERIENCE.</span></h2>
+          </div>
+          <div class="col-12 col-lg-4 text-lg-end reveal-on-scroll">
+            <span class="demo-badge">FRONTEND DEMONSTRATION ONLY</span>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Steps 1 to 3 Configuration -->
+          <div class="col-12 col-lg-7 reveal-on-scroll">
+            <div class="booking-panel glass-panel">
+              <!-- Step 1: Select Event -->
+              <div class="booking-step">
+                <div class="step-header">
+                  <span class="step-num">STEP 01</span>
+                  <h3 class="step-title">Select Event</h3>
+                </div>
+                <div id="booking-event-options" class="booking-option-grid">
+                  <button type="button" class="booking-choice active" data-event="championship">
+                    <span class="choice-title">CHAMPIONSHIP NIGHT</span>
+                    <span class="choice-sub">Dec 14, 2026 · Base $185</span>
+                  </button>
+                  <button type="button" class="booking-choice" data-event="finals">
+                    <span class="choice-title">BASKETBALL FINALS</span>
+                    <span class="choice-sub">Jan 22, 2027 · Base $240</span>
+                  </button>
+                  <button type="button" class="booking-choice" data-event="allstar">
+                    <span class="choice-title">ALL STAR SHOWDOWN</span>
+                    <span class="choice-sub">Feb 18, 2027 · Base $145</span>
+                  </button>
+                  <button type="button" class="booking-choice" data-event="cup">
+                    <span class="choice-title">INTERNATIONAL ARENA CUP</span>
+                    <span class="choice-sub">Mar 09, 2027 · Base $115</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2: Select Seating Category -->
+              <div class="booking-step mt-4 pt-4 border-top border-arena">
+                <div class="step-header">
+                  <span class="step-num">STEP 02</span>
+                  <h3 class="step-title">Select Seating Category</h3>
+                </div>
+                <div id="booking-tier-options" class="booking-option-grid">
+                  <button type="button" class="booking-choice active" data-tier="courtside">
+                    <span class="choice-title">COURTSIDE FLOOR</span>
+                    <span class="choice-sub">Row A · $680 / seat</span>
+                  </button>
+                  <button type="button" class="booking-choice" data-tier="vip">
+                    <span class="choice-title">VIP SKYBOX SUITE</span>
+                    <span class="choice-sub">Glass Lounge · $490 / seat</span>
+                  </button>
+                  <button type="button" class="booking-choice" data-tier="premium">
+                    <span class="choice-title">LOWER BOWL PREMIUM</span>
+                    <span class="choice-sub">Sections 101–104 · $265 / seat</span>
+                  </button>
+                  <button type="button" class="booking-choice" data-tier="standard">
+                    <span class="choice-title">UPPER BOWL STANDARD</span>
+                    <span class="choice-sub">Sections 201–210 · $115 / seat</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: Select Number of Tickets & Lounge Upgrade -->
+              <div class="booking-step mt-4 pt-4 border-top border-arena">
+                <div class="step-header">
+                  <span class="step-num">STEP 03</span>
+                  <h3 class="step-title">Select Number of Tickets</h3>
+                </div>
+
+                <div class="qty-row">
+                  <div class="qty-control">
+                    <button id="qty-decrease" type="button" class="qty-btn" aria-label="Decrease ticket quantity">−</button>
+                    <span id="qty-value" class="qty-display">2</span>
+                    <button id="qty-increase" type="button" class="qty-btn" aria-label="Increase ticket quantity">+</button>
+                  </div>
+
+                  <label class="vip-addon-toggle">
+                    <input id="lounge-upgrade" type="checkbox" />
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                    <span class="toggle-text">Add VIP Pre-Game Lounge Access (+$75/ticket)</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Step 4: Attendee Details -->
+              <div class="booking-step mt-4 pt-4 border-top border-arena">
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div class="step-header mb-0">
+                    <span class="step-num">STEP 04</span>
+                    <h3 class="step-title">Attendee Details</h3>
+                  </div>
+                  <button type="button" id="fill-demo-guest-btn" class="btn-chip">FILL DEMO DETAILS</button>
+                </div>
+
+                <div class="row g-3">
+                  <div class="col-12 col-sm-6">
+                    <label for="guest-name" class="form-label text-slate-300 small">FULL NAME *</label>
+                    <input id="guest-name" type="text" class="form-control arena-input" placeholder="Alex Mercer" required />
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label for="guest-mobile" class="form-label text-slate-300 small">MOBILE NUMBER *</label>
+                    <input id="guest-mobile" type="tel" class="form-control arena-input" placeholder="+1 555 234 8910" required />
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label for="guest-email" class="form-label text-slate-300 small">EMAIL ADDRESS *</label>
+                    <input id="guest-email" type="email" class="form-control arena-input" placeholder="alex@arenax.demo" required />
+                  </div>
+                  <div class="col-12 col-sm-6">
+                    <label for="guest-city" class="form-label text-slate-300 small">CITY / ARRIVAL GATE</label>
+                    <select id="guest-city" class="form-select arena-input">
+                      <option value="North Titanium Gate A">North Titanium Gate A</option>
+                      <option value="VIP Plaza Skybridge B">VIP Plaza Skybridge B</option>
+                      <option value="Courtside Express Tunnel">Courtside Express Tunnel</option>
+                      <option value="East Concourse Gate C">East Concourse Gate C</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="guest-notes" class="form-label text-slate-300 small">SPECIAL REQUEST / SEAT PREFERENCE (OPTIONAL)</label>
+                    <input id="guest-notes" type="text" class="form-control arena-input" placeholder="e.g., Aisle access, digital pass wallet delivery" />
+                  </div>
+                </div>
+                <div id="booking-form-error" class="auth-alert auth-alert-error mt-3" hidden></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Steps 5 & 6: Breakdown & Summary -->
+          <div class="col-12 col-lg-5 reveal-on-scroll">
+            <div class="summary-panel glass-panel h-100 d-flex flex-column justify-content-between">
+              <div>
+                <div class="summary-visual mb-4">
+                  <img src="assets/images/ticket-experience.jpg" alt="ARENA X Hospitality Lounge" class="summary-img" loading="lazy" />
+                  <div class="summary-img-overlay">
+                    <span class="summary-pass-tag">DIGITAL ARENA PASS</span>
+                  </div>
+                </div>
+
+                <div class="step-header mb-3">
+                  <span class="step-num">STEPS 05–06</span>
+                  <h3 class="step-title">Price Breakdown &amp; Summary</h3>
+                </div>
+
+                <div class="summary-meta-list">
+                  <div class="summary-row">
+                    <span>Attendee</span>
+                    <strong id="summary-guest">Not entered yet</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Event</span>
+                    <strong id="summary-event">CHAMPIONSHIP NIGHT</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Date &amp; Venue</span>
+                    <strong id="summary-date">Dec 14, 2026 · Main Bowl</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Seating Category</span>
+                    <strong id="summary-tier">Courtside Floor</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Selected Section</span>
+                    <strong id="summary-section">CRT-NORTH</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Tickets (<span id="summary-qty">2</span> × <span id="summary-unit">$680</span>)</span>
+                    <strong id="summary-subtotal">$1,360.00</strong>
+                  </div>
+                  <div class="summary-row" id="summary-addon-row" hidden>
+                    <span>VIP Lounge Upgrade</span>
+                    <strong id="summary-addon">$150.00</strong>
+                  </div>
+                  <div class="summary-row">
+                    <span>Arena Optic &amp; Service Fee (8%)</span>
+                    <strong id="summary-fees">$108.80</strong>
+                  </div>
+                </div>
+
+                <div class="summary-total-box mt-3">
+                  <span>ESTIMATED TOTAL</span>
+                  <strong id="summary-total">$1,468.80</strong>
+                </div>
+              </div>
+
+              <div class="mt-4">
+                <button id="confirm-booking-btn" type="button" class="btn-arena-primary w-100 justify-content-center magnetic-btn">
+                  <span>CONFIRM DEMO BOOKING</span>
+                </button>
+                <p class="demo-caption mt-2 mb-0 text-center">
+                  Demonstration only. No real payment or backend transaction occurs.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 09 — PREMIUM EXPERIENCE
+         ========================================================= -->
+    <section id="premium" class="premium-section section-pad" aria-label="Premium Hospitality Experiences">
+      <div class="container-xl">
+        <div class="row mb-5">
+          <div class="col-12 col-lg-8 reveal-on-scroll">
+            <span class="section-kicker">09 // HOSPITALITY ARCHITECTURE</span>
+            <h2 class="section-title">CRAFTED FOR<br /><span>TOTAL IMMERSION.</span></h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <article class="premium-card glass-panel tilt-card">
+              <div class="premium-border-beam" aria-hidden="true"></div>
+              <div class="premium-img-wrap">
+                <img src="assets/images/stadium-closeup.jpg" alt="Immersive Viewing at Arena X" loading="lazy" />
+                <div class="premium-img-fade"></div>
+              </div>
+              <div class="premium-icon-float">
+                <img src="assets/icons/immersive-360.svg" alt="" width="34" height="34" />
+              </div>
+              <div class="premium-body">
+                <h3>IMMERSIVE VIEWING</h3>
+                <p>Zero-obstruction bowl geometry paired with spatial directional acoustics and reactive LED court edges.</p>
+                <a href="#stadium" class="premium-link">EXPLORE BOWL SPECS →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <article class="premium-card glass-panel tilt-card">
+              <div class="premium-border-beam" aria-hidden="true"></div>
+              <div class="premium-img-wrap">
+                <img src="assets/images/premium-seating.jpg" alt="VIP Lounge at Arena X" loading="lazy" />
+                <div class="premium-img-fade"></div>
+              </div>
+              <div class="premium-icon-float">
+                <img src="assets/icons/vip-crown.svg" alt="" width="34" height="34" />
+              </div>
+              <div class="premium-body">
+                <h3>VIP LOUNGE</h3>
+                <p>Acoustic obsidian skyboxes with private culinary service and floor-to-ceiling panoramic glass over center court.</p>
+                <a href="#seating" class="premium-link">INSPECT VIP SUITES →</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-4 reveal-on-scroll">
+            <article class="premium-card glass-panel tilt-card">
+              <div class="premium-border-beam" aria-hidden="true"></div>
+              <div class="premium-img-wrap">
+                <img src="assets/images/stadium-entrance.jpg" alt="Exclusive Access Plaza Entrance" loading="lazy" />
+                <div class="premium-img-fade"></div>
+              </div>
+              <div class="premium-icon-float">
+                <img src="assets/icons/exclusive-pass.svg" alt="" width="34" height="34" />
+              </div>
+              <div class="premium-body">
+                <h3>EXCLUSIVE ACCESS</h3>
+                <p>Biometric fast-lane plaza arrival, tunnel-side warm-up access, and priority digital arena pass concierge.</p>
+                <a href="#booking" class="premium-link">UPGRADE YOUR PASS →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 10 — FINAL CINEMATIC CALL TO ACTION
+         ========================================================= -->
+    <section id="enter-arena" class="final-cta-section" aria-label="Enter the Arena">
+      <div class="final-cta-bg" aria-hidden="true">
+        <img src="assets/images/stadium-aerial.jpg" alt="Arena X illuminated from above" class="final-cta-img" loading="lazy" />
+        <div class="final-cta-overlay"></div>
+        <div class="final-spotlight-sweep"></div>
+      </div>
+
+      <div class="container-xl position-relative z-3 text-center">
+        <div class="final-cta-inner reveal-on-scroll">
+          <span class="section-kicker justify-content-center">ARENA X // TIP-OFF AWAITS</span>
+          <h2 class="final-headline">
+            THIS IS MORE THAN A GAME.<br />
+            <span>THIS IS AN EXPERIENCE.</span>
+          </h2>
+          <div class="mt-4 pt-2">
+            <a href="#booking" class="btn-arena-primary btn-cta-xl magnetic-btn">
+              <span>ENTER THE ARENA</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       SECTION 11 — FOOTER
+       ========================================================= -->
+  <footer class="arena-footer">
+    <div class="footer-glow-divider" aria-hidden="true"></div>
+    <div class="container-xl py-5">
+      <div class="row gy-4 align-items-center">
+        <div class="col-12 col-lg-4">
+          <a href="#hero" class="arena-brand mb-2 d-inline-flex">
+            <img src="assets/icons/arena-x-mark.svg" alt="ARENA X" width="30" height="30" />
+            <span class="brand-text">ARENA <span>X</span></span>
+          </a>
+          <p class="footer-tagline mb-0">THE FUTURE OF LIVE SPORTS.</p>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <ul class="footer-nav-list">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#stadium">Stadium</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#booking">Tickets</a></li>
+            <li><a href="signin.html">Sign In</a></li>
+            <li><button type="button" id="open-contact-btn" class="footer-link-btn">Contact</button></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-lg-3 d-flex justify-content-lg-end gap-3">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1"></circle>
+            </svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+            </svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="YouTube">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+              <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom mt-4 pt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <p class="mb-0">© 2026 ARENA X SPORTS ENTERTAINMENT. ALL RIGHTS RESERVED.</p>
+        <p class="mb-0">FRONTEND CINEMATIC EXPERIENCE &amp; TICKETING DEMONSTRATION.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Floating Button -->
+  <button id="back-to-top" type="button" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- =========================================================
+       MODALS: BOOKING CONFIRMATION, EVENT DETAIL, CONTACT CONCIERGE
+       ========================================================= -->
+
+  <!-- Booking Confirmation Modal -->
+  <div class="modal fade arena-modal" id="bookingConfirmModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-0">
+          <div class="d-flex align-items-center gap-3">
+            <div class="confirm-check-badge" aria-hidden="true">
+              <svg class="confirm-check-svg" viewBox="0 0 36 36" fill="none">
+                <circle class="confirm-check-circle" cx="18" cy="18" r="16" stroke="#38bdf8" stroke-width="2" />
+                <path class="confirm-check-path" d="M11 18.5L15.8 23.2L25.2 13.5" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="demo-badge mb-1 d-inline-block">DEMO PASS ISSUED</span>
+              <h3 class="modal-title" id="bookingModalLabel">BOOKING CONFIRMED</h3>
+            </div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div id="digital-ticket-pass" class="digital-ticket-pass">
+            <div class="pass-holo-sweep" aria-hidden="true"></div>
+            <div class="pass-top">
+              <div>
+                <span class="pass-kicker">ARENA X DIGITAL ENTRY</span>
+                <h4 id="modal-event-name" class="pass-event">CHAMPIONSHIP NIGHT</h4>
+              </div>
+              <span id="modal-pass-code" class="pass-code">AX-2026-8492</span>
+            </div>
+            <div class="pass-grid">
+              <div><span>DATE &amp; VENUE</span><strong id="modal-event-date">Dec 14, 2026 · Main Bowl</strong></div>
+              <div><span>TIER</span><strong id="modal-tier-name">Courtside Floor</strong></div>
+              <div><span>SECTION</span><strong id="modal-section-id">CRT-NORTH</strong></div>
+              <div><span>QUANTITY</span><strong id="modal-qty">2 Tickets</strong></div>
+            </div>
+            <div class="pass-attendee-box">
+              <div class="pass-attendee-header">ATTENDEE &amp; ENTRY DETAILS</div>
+              <div class="pass-grid pass-grid-compact">
+                <div><span>FULL NAME</span><strong id="modal-guest-name">Alex Mercer</strong></div>
+                <div><span>MOBILE NO.</span><strong id="modal-guest-mobile">+1 555 234 8910</strong></div>
+                <div><span>EMAIL</span><strong id="modal-guest-email">alex@arenax.demo</strong></div>
+                <div><span>ENTRY GATE</span><strong id="modal-guest-gate">North Titanium Gate A</strong></div>
+                <div><span>SPECIAL REQUEST</span><strong id="modal-guest-notes">Standard Digital Entry</strong></div>
+                <div><span>ISSUED AT</span><strong id="modal-issued-at">Just now</strong></div>
+              </div>
+            </div>
+            <div class="pass-bottom">
+              <span>DEMO TOTAL</span>
+              <strong id="modal-total">$1,468.80</strong>
+            </div>
+          </div>
+          <p class="demo-caption mt-3 mb-0">
+            This is a frontend demonstration only. No real charge was processed and no live ticket was issued.
+          </p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" id="reset-demo-btn" class="btn-arena-glass" data-bs-dismiss="modal">RESET SELECTION</button>
+          <button type="button" id="booking-done-btn" class="btn-arena-primary btn-booking-done">
+            <svg class="done-btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="done-btn-label">DONE</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Confirmation Toast -->
+  <div id="booking-toast" class="booking-toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="booking-toast-text">DEMO PASS SAVED — READY FOR ARENA X</span>
+  </div>
+
+  <!-- Event Quick-Explore Modal -->
+  <div class="modal fade arena-modal" id="eventDetailModal" tabindex="-1" aria-labelledby="eventDetailLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-0">
+          <div>
+            <span id="event-modal-date" class="demo-badge mb-2 d-inline-block">DEC 14, 2026</span>
+            <h3 class="modal-title" id="eventDetailLabel">CHAMPIONSHIP NIGHT</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="event-modal-media mb-3">
+            <img id="event-modal-img" src="assets/images/hero-stadium.jpg" alt="Event visual" />
+          </div>
+          <p id="event-modal-desc" class="text-slate-300 mb-3"></p>
+          <div class="row g-3">
+            <div class="col-4">
+              <div class="mini-metric">
+                <span class="mini-label">VENUE</span>
+                <span id="event-modal-venue" class="mini-val">MAIN BOWL</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mini-metric">
+                <span class="mini-label">DOORS OPEN</span>
+                <span id="event-modal-doors" class="mini-val">18:30 EST</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="mini-metric">
+                <span class="mini-label">STARTING AT</span>
+                <span id="event-modal-price" class="mini-val">$185</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn-arena-glass" data-bs-dismiss="modal">CLOSE</button>
+          <button type="button" id="event-modal-book-btn" class="btn-arena-primary">BOOK THIS EVENT</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Concierge Modal -->
+  <div class="modal fade arena-modal" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-modal">
+        <div class="modal-header border-0">
+          <div>
+            <span class="demo-badge mb-2 d-inline-block">VIP CONCIERGE DESK</span>
+            <h3 class="modal-title" id="contactModalLabel">CONTACT ARENA X</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="contact-demo-form">
+            <div class="mb-3">
+              <label for="contact-name" class="form-label text-slate-300 small">FULL NAME</label>
+              <input id="contact-name" type="text" class="form-control arena-input" placeholder="Alex Mercer" required />
+            </div>
+            <div class="mb-3">
+              <label for="contact-email" class="form-label text-slate-300 small">EMAIL ADDRESS</label>
+              <input id="contact-email" type="email" class="form-control arena-input" placeholder="alex@arenax.demo" required />
+            </div>
+            <div class="mb-3">
+              <label for="contact-topic" class="form-label text-slate-300 small">INQUIRY</label>
+              <textarea id="contact-topic" rows="3" class="form-control arena-input" placeholder="Private suite availability or event concierge inquiry..." required></textarea>
+            </div>
+            <div id="contact-status" class="contact-status" hidden>
+              Inquiry logged for demonstration. Our concierge desk operates in frontend demo mode.
+            </div>
+            <button type="submit" class="btn-arena-primary w-100 justify-content-center mt-2">SEND DEMO MESSAGE</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- ARENA X Vanilla JS Modules -->
+  <script src="js/main.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/scroll.js"></script>
+  <script src="js/lighting.js"></script>
+  <script src="js/stadium.js"></script>
+  <script src="js/seating.js"></script>
+  <script src="js/booking.js"></script>
+</body>
+</html>
